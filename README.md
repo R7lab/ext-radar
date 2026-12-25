@@ -1,5 +1,7 @@
 # EXT-Radar
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-r7lab-ext-radar-a579c400/badge.svg)](https://www.tensorblock.co/mcp/servers/github-r7lab-ext-radar-a579c400)
+
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Live Auditor](https://img.shields.io/badge/live-r7ai.xyz%2Fext-2563eb)](https://r7ai.xyz/ext)
 [![MCP 2025-03-26](https://img.shields.io/badge/MCP-2025--03--26-0ea5e9)](https://r7ai.xyz/ext/api/mcp)
