@@ -1,0 +1,90 @@
+name: "EXT-Radar Chrome Extension MV3 Security Gate"
+description: "Audit Chrome Extension MV3 CRX manifest.json permissions, broad host access, risk score & enterprise security policies in CI."
+author: "R7Lab"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  extensions:
+    description: "Whitespace-, comma-, or newline-separated 32-char Chrome Web Store extension IDs or chromewebstore.google.com URLs."
+    required: false
+    default: ""
+  extension-ids:
+    description: "Alias for `extensions`: whitespace-, comma-, or newline-separated 32-char Chrome Web Store extension IDs or URLs."
+    required: false
+    default: ""
+  max-risk-score:
+    description: "Maximum allowed deterministic security risk score (0-100; low <= 29, medium 30-59, high 62-100)."
+    required: false
+    default: "60"
+  block-broad-host-access:
+    description: "Fail if any target extension requests broad host patterns (<all_urls>, *://*/*, http://*/*, https://*/*)."
+    required: false
+    default: "false"
+  blocked-permissions:
+    description: "Optional comma- or whitespace-separated Chrome permissions to deny (e.g. 'cookies,debugger,nativeMessaging')."
+    required: false
+    default: ""
+  require-mv3:
+    description: "Fail if any target extension is not Manifest V3 (manifest_version == 3)."
+    required: false
+    default: "true"
+  timeout:
+    description: "Per-request HTTP timeout in seconds (default 15)."
+    required: false
+    default: "15"
+
+outputs:
+  passed:
+    description: "Whether the EXT-Radar enterprise policy gate passed ('true' or 'false')."
+    value: ${{ steps.gate.outputs.passed }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install EXT-Radar runtime dependencies
+      shell: bash
+      run: |
+        VENV_DIR="${RUNNER_TEMP}/ext-radar-venv"
+        python3 -m venv "${VENV_DIR}"
+        "${VENV_DIR}/bin/pip" install --quiet --disable-pip-version-check -r "${{ github.action_path }}/requirements.txt"
+        echo "EXT_RADAR_PYTHON=${VENV_DIR}/bin/python3" >> "$GITHUB_ENV"
+
+    - name: Run EXT-Radar Security Gate
+      id: gate
+      shell: bash
+      env:
+        INPUT_EXTENSIONS: ${{ inputs.extensions }}
+        INPUT_EXTENSION_IDS: ${{ inputs.extension-ids }}
+        INPUT_MAX_RISK_SCORE: ${{ inputs.max-risk-score }}
+        INPUT_BLOCK_BROAD_HOST_ACCESS: ${{ inputs.block-broad-host-access }}
+        INPUT_BLOCKED_PERMISSIONS: ${{ inputs.blocked-permissions }}
+        INPUT_REQUIRE_MV3: ${{ inputs.require-mv3 }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        COMBINED_EXTENSIONS="${INPUT_EXTENSIONS} ${INPUT_EXTENSION_IDS}"
+        ARGS=(
+          --extensions "${COMBINED_EXTENSIONS}"
+          --max-risk-score "${INPUT_MAX_RISK_SCORE}"
+          --timeout "${INPUT_TIMEOUT}"
+          --github-summary
+        )
+        if [ "${INPUT_BLOCK_BROAD_HOST_ACCESS}" = "true" ]; then
+          ARGS+=(--block-broad-host-access)
+        fi
+        if [ -n "${INPUT_BLOCKED_PERMISSIONS}" ]; then
+          ARGS+=(--blocked-permissions "${INPUT_BLOCKED_PERMISSIONS}")
+        fi
+        if [ "${INPUT_REQUIRE_MV3}" = "true" ]; then
+          ARGS+=(--require-mv3)
+        elif [ "${INPUT_REQUIRE_MV3}" = "false" ]; then
+          ARGS+=(--no-require-mv3)
+        fi
+
+        if "${EXT_RADAR_PYTHON}" "${{ github.action_path }}/ext_radar.py" "${ARGS[@]}"; then
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "passed=false" >> "$GITHUB_OUTPUT"
+          exit 1
+        fi
