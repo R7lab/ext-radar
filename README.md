@@ -5,6 +5,8 @@
 [![MCP 2025-03-26](https://img.shields.io/badge/MCP-2025--03--26-0ea5e9)](https://r7ai.xyz/ext/api/mcp)
 [![GHCR Multi-Arch](https://img.shields.io/badge/GHCR-amd64%20%7C%20arm64-334155)](https://github.com/R7lab/ext-radar/pkgs/container/ext-radar)
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/R7lab/ext-radar/badges/score.svg)](https://glama.ai/mcp/servers/R7lab/ext-radar)
+
 **Chrome Extension MV3 CRX `manifest.json` Security Auditor, 311.6M-Install Top-30 Census & Enterprise Allowlist Policy Gate — pure Python (`httpx` + `beautifulsoup4`), zero browser, CLI, GitHub Action & Zero-Key MCP Server.**
 
 - **Live Web Auditor & Leaderboard**: [https://r7ai.xyz/ext](https://r7ai.xyz/ext)
@@ -83,6 +85,12 @@ Claude Desktop / Cursor MCP config:
   }
 }
 ```
+
+### Try Online on Glama
+
+View the EXT-Radar MCP server listing on [Glama (`R7lab/ext-radar`)](https://glama.ai/mcp/servers/R7lab/ext-radar) to:
+- Browse all 3 MCP tools, schemas, and the live quality score badge.
+- Test the server online before installing using [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ### MCP Tools
 
