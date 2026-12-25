@@ -1,0 +1,55 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.R7lab/ext-radar",
+  "title": "EXT-Radar: Chrome Extension MV3 CRX Security Auditor",
+  "description": "Audit Chrome Extension MV3 CRX manifest.json permissions, host access & enterprise CI policy.",
+  "version": "1.0.0",
+  "websiteUrl": "https://r7ai.xyz/ext",
+  "repository": {
+    "url": "https://github.com/R7lab/ext-radar",
+    "source": "github",
+    "id": "1511655590"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/R7lab/r7lab-mcp-actors/main/assets/r7lab-logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/r7lab/ext-radar:1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://r7ai.xyz/ext/api/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "freeTier": "Free zero-key remote MCP via https://r7ai.xyz/ext/api/mcp or unlimited local Docker stdio",
+      "categories": [
+        "chrome-extensions",
+        "browser-security",
+        "manifest-v3",
+        "devsecops",
+        "ci-cd-gate",
+        "security-audit"
+      ],
+      "tools": [
+        "audit_chrome_extension_mv3: Live pure-HTTP Chrome Web Store CRX manifest.json audit computing 0-100 risk_score, MV3 compliance, broad host access & high-risk permissions",
+        "get_top30_ext_census: Query R7Lab's empirical 30-extension (311.6M installs) Chrome MV3 census (86.7% HIGH risk, 76.7% broad host access, 36.7% cookies) with risk & category filters",
+        "evaluate_ext_security_policy: Concurrently audit 1-10 Chrome extensions against max risk score, broad host access ban, blocked permissions & MV3 gates and generate R7lab/ext-radar@v1 GitHub Action YAML"
+      ]
+    }
+  }
+}
