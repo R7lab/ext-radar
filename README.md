@@ -15,8 +15,8 @@
 - **Remote Streamable-HTTP MCP**: `https://r7ai.xyz/ext/api/mcp` *(Official MCP Registry: `io.github.R7lab/ext-radar`)*
 - **Docker Stdio MCP**: `docker run -i --rm ghcr.io/r7lab/ext-radar:latest`
 - **GitHub Action CI Gate**: `R7lab/ext-radar@v1`
-- **Pay-Per-Call x402 REST (`$0.01` USDC)**: `https://r7ai.xyz/mcp/v1/app-store`
-- **Bulk 256MB Apify Actor (PPE)**: [apify.com/r7lab/app-extension-store-scraper](https://apify.com/r7lab/app-extension-store-scraper)
+- **Pay-Per-Call x402 v2 REST (`$0.01` Base/Polygon USDC)**: `POST https://r7ai.xyz/mcp/v1/app-store` ([x402scan listing](https://www.x402scan.com/server/b9a9f5ab-7e7d-495c-84e3-fb55700a2902))
+- **LIVE Apify Store Actor (PPE, `$0.50/1K` items)**: [apify.com/r7lab/app-extension-store-scraper](https://apify.com/r7lab/app-extension-store-scraper) · 1-Click Tasks: [`chrome-extension-security-auditor`](https://apify.com/r7lab/app-extension-store-scraper/chrome-extension-security-auditor) · [`google-play-reviews-extractor`](https://apify.com/r7lab/app-extension-store-scraper/google-play-reviews-extractor) · [`apple-app-store-reviews-scraper`](https://apify.com/r7lab/app-extension-store-scraper/apple-app-store-reviews-scraper)
 
 ---
 
@@ -150,8 +150,9 @@ python3 ext_radar.py --stdio
 
 ## Bulk & Pay-Per-Call APIs
 
-- **x402 Micropayment REST (`$0.01` Base/Polygon USDC, zero signup)**: `POST https://r7ai.xyz/mcp/v1/app-store` *(supports Chrome Web Store, Google Play & Apple App Store)*
-- **Bulk 256MB Apify Actor (PPE)**: [https://apify.com/r7lab/app-extension-store-scraper](https://apify.com/r7lab/app-extension-store-scraper)
+- **LIVE Apify Store Actor (256MB pure-Python PPE, `$0.50/1K` items)**: [https://apify.com/r7lab/app-extension-store-scraper](https://apify.com/r7lab/app-extension-store-scraper)
+  - **1-Click Public Apify Tasks**: [`chrome-extension-security-auditor`](https://apify.com/r7lab/app-extension-store-scraper/chrome-extension-security-auditor) · [`google-play-reviews-extractor`](https://apify.com/r7lab/app-extension-store-scraper/google-play-reviews-extractor) · [`apple-app-store-reviews-scraper`](https://apify.com/r7lab/app-extension-store-scraper/apple-app-store-reviews-scraper)
+- **x402 v2 Micropayment REST (`$0.01` Base/Polygon USDC, zero signup)**: `POST https://r7ai.xyz/mcp/v1/app-store` ([x402scan listing](https://www.x402scan.com/server/b9a9f5ab-7e7d-495c-84e3-fb55700a2902)) *(supports Chrome Web Store, Google Play & Apple App Store)*
 
 ## Deterministic Risk Scoring Rubric (`0–100`, aligned with `risk_level`)
 
