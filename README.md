@@ -169,3 +169,10 @@ python3 -m unittest discover -s tests -v
 ## License
 
 MIT — © 2026 R7Lab
+
+## Standalone Batch Pro Suite ($9 · Zero API Keys)
+
+Need concurrent **Chrome CRX3 binary security audits + PQC TLS 1.3 + AI Search (`/llms.txt`)** reports exported to Markdown, CSV, and JSON — zero API keys required?
+
+- **[Website Security, PQC TLS and AI Search Pro Suite ($9 one-time)](https://agensi.io/skills/website-security-pqc-tls-and-ai-search-pro-suite)** — standalone pure Python 3 CLI bundle on Agensi
+- [Browse all 8 R7Lab Agent Skills (6 free + 2 Pro)](https://agensi.io/creators/r7lab)
